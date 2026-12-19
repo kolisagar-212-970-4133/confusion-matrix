@@ -271,7 +271,7 @@ export class ConfusionMatrix<T extends Label> {
    */
   getFalseOmissionRate(label: T) {
     const FN = this.getFalseNegativeCount(label);
-    return FN / (FN + this.getTruePositiveCount(label));
+    return FN / (FN + this.getTrueNegativeCount(label));
   }
 
   /**

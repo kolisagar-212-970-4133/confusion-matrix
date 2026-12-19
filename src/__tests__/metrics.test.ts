@@ -50,3 +50,15 @@ describe('Test metrics on the wikipedia example', () => {
     ]);
   });
 });
+
+it('computes false omission among predicted negatives', () => {
+  const cm = new ConfusionMatrix(
+    [
+      [8, 2],
+      [1, 3],
+    ],
+    ['yes', 'no'],
+  );
+  expect(cm.getFalseOmissionRate('yes')).toBeCloseTo(2 / 5);
+  expect(cm.getFalseOmissionRate('no')).toBeCloseTo(1 / 9);
+});
